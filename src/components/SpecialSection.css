@@ -66,6 +66,32 @@
     inset 0 1px 0 rgba(214, 185, 140, 0.38);
 }
 
+.special-card--child {
+  background: linear-gradient(
+    140deg,
+    rgba(23, 75, 69, 0.42) 0%,
+    rgba(16, 42, 42, 0.5) 55%,
+    rgba(214, 185, 140, 0.14) 100%
+  );
+  border-color: rgba(214, 185, 140, 0.3);
+}
+
+.special-card--child:hover,
+.special-card--child.is-active {
+  border-color: rgba(214, 185, 140, 0.64);
+  box-shadow:
+    0 28px 64px rgba(3, 12, 12, 0.74),
+    0 0 42px rgba(214, 185, 140, 0.28),
+    inset 0 1px 0 rgba(165, 230, 211, 0.38);
+}
+
+.special-card--child .special-card-icon {
+  color: var(--champagne);
+  background: linear-gradient(135deg, rgba(214, 185, 140, 0.22), rgba(165, 230, 211, 0.16));
+  border-color: rgba(214, 185, 140, 0.38);
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
 .special-card:hover .special-card-reflection,
 .special-card.is-active .special-card-reflection {
   opacity: 1;

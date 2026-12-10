@@ -6,31 +6,35 @@ import './SpecialSection.css';
 const SPECIAL_CARDS = [
   {
     id: 'mother',
-    title: 'My Second Mother ❤️',
-    description: 'Someone who cares and understands like family.',
+    title: 'My Second Mother 🥹',
+    description:
+      'En difficult times-la enna understand panni, support panni, enakku strength-ah irundhavale.',
     icon: Heart,
     accent: 'emerald',
   },
   {
     id: 'sister',
-    title: 'My Good Sister 🫂',
-    description: 'A bond that feels more precious than ordinary friendship.',
+    title: 'My Good Sister ❤️',
+    description:
+      'Oru sister maadhiri care pannura, understand pannura and always special-ah irukkura person.',
     icon: Users,
     accent: 'champagne',
   },
   {
-    id: 'support',
-    title: 'My Biggest Support 🤗',
-    description: 'Someone who stayed beside me through my ups and downs.',
-    icon: ShieldCheck,
-    accent: 'emerald',
+    id: 'little-child',
+    title: 'Our Little Child 😂❤️',
+    description:
+      'Engalukku nee oru kolandhai maadhiri! Un mela irukkura affection-um care-um words-la explain panna mudiyadhu. Eppavume engaloda chinna pulla dhaan nee!',
+    icon: Sparkles,
+    accent: 'child',
   },
   {
-    id: 'little-one',
-    title: 'My Precious Little One 🥹',
-    description: 'A person whose presence makes difficult days easier.',
-    icon: Sparkles,
-    accent: 'champagne',
+    id: 'support',
+    title: 'My Biggest Support 🫂',
+    description:
+      'En life-la hard times vandhappo en side-la ninnu support pannina precious person.',
+    icon: ShieldCheck,
+    accent: 'emerald',
   },
 ];
 

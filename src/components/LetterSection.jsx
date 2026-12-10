@@ -34,6 +34,9 @@ const LETTER_PARAGRAPHS = [
     highlight: true,
   },
   {
+    text: "Unakku innum oru vishayam sollanum Akshi... nee enakku mattum illa, engalukkum oru kolandhai maadhiri dhaan. 😂❤️ Unna paakkumbodhu sometimes oru chinna pulla mela irukkura maadhiri affection varum. Unna care pannanum, nee happy-ah irukkanum, unakku edhuvum kashtam vara koodadhunu",
+  },
+  {
     text: 'Naan idhuvaraikkum pesuna people-la unna mattum dhaan "ma" nu solli ivlo affection-ah pesitu irukken. Illana naan generally ellar kittayum appadi pesura type illa. But unkitta mattum andha affection naturally varudhu. Nee enakku oru friend-ah mattum illa. Sometimes second mother maadhiri, sometimes oru good sister maadhiri, sometimes enna vida chinna pulla maadhiri iruppa. 😂❤️',
   },
   {
