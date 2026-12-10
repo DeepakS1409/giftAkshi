@@ -1,0 +1,276 @@
+.letter-section {
+  position: relative;
+}
+
+.letter-glow {
+  width: clamp(300px, 50vw, 600px);
+  height: clamp(300px, 50vw, 600px);
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(117, 185, 167, 0.25) 0%, rgba(214, 185, 140, 0.14) 45%, transparent 72%);
+}
+
+/* 3D Glass Envelope Stage */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 1.5rem 0 1rem;
+  perspective: 1200px;
+}
+
+.envelope-3d {
+  position: relative;
+  width: min(350px, 88vw);
+  height: 225px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: gentleFloat 4.8s ease-in-out infinite;
+}
+
+.envelope-3d:hover {
+  transform: translateY(-6px) rotateX(4deg);
+}
+
+.envelope-3d:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(23, 75, 69, 0.52), rgba(16, 42, 42, 0.68));
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(165, 230, 211, 0.28);
+  box-shadow:
+    0 24px 55px rgba(3, 12, 12, 0.68),
+    0 0 38px rgba(117, 185, 167, 0.22),
+    inset 0 1px 0 rgba(165, 230, 211, 0.28);
+}
+
+.envelope-sheet {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 14px;
+  height: 175px;
+  border-radius: 12px;
+  padding: 1.2rem;
+  background: linear-gradient(180deg, rgba(243, 237, 226, 0.22), rgba(214, 185, 140, 0.16));
+  border: 1px solid rgba(214, 185, 140, 0.42);
+  box-shadow: 0 0 30px rgba(214, 185, 140, 0.3);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  z-index: 2;
+}
+
+.envelope-sheet-line {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(243, 237, 226, 0.28);
+  margin-bottom: 0.7rem;
+}
+
+.envelope-sheet-line--title {
+  width: 55%;
+  height: 10px;
+  background: rgba(214, 185, 140, 0.62);
+}
+
+.envelope-sheet-line--short {
+  width: 72%;
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(23, 75, 69, 0.25) 46%,
+    rgba(117, 185, 167, 0.18) 100%
+  );
+  border: 1px solid rgba(165, 230, 211, 0.22);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope-flap-left,
+.envelope-flap-right {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.envelope-flap-left {
+  background: linear-gradient(135deg, rgba(165, 230, 211, 0.14), transparent 55%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.envelope-flap-right {
+  background: linear-gradient(225deg, rgba(165, 230, 211, 0.14), transparent 55%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.envelope-flap-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.envelope-flap-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 75, 69, 0.55), rgba(117, 185, 167, 0.22));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(165, 230, 211, 0.36);
+  border-radius: 18px 18px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 92%);
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--champagne);
+  background: linear-gradient(135deg, rgba(214, 185, 140, 0.38), rgba(117, 185, 167, 0.3));
+  border: 1px solid rgba(214, 185, 140, 0.55);
+  box-shadow: 0 0 26px rgba(214, 185, 140, 0.48);
+}
+
+.envelope-3d.is-opening .envelope-flap-top {
+  transform: rotateX(-165deg);
+  z-index: 1;
+}
+
+.envelope-3d.is-opening .envelope-sheet {
+  transform: translateY(-92px);
+  box-shadow: 0 0 48px rgba(214, 185, 140, 0.55);
+}
+
+/* Expanded Glass Letter Paper */
+.letter-paper-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.letter-paper {
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: linear-gradient(
+    145deg,
+    rgba(23, 75, 69, 0.36) 0%,
+    rgba(7, 28, 27, 0.78) 55%,
+    rgba(117, 185, 167, 0.1) 100%
+  );
+  border-color: rgba(165, 230, 211, 0.32);
+  box-shadow:
+    0 28px 75px rgba(3, 12, 12, 0.76),
+    0 0 55px rgba(117, 185, 167, 0.2),
+    inset 0 1px 0 rgba(165, 230, 211, 0.28);
+}
+
+.letter-paper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(165, 230, 211, 0.18);
+}
+
+.letter-paper-tag {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--aqua);
+}
+
+.letter-close-btn {
+  padding: 0.55rem 1.1rem;
+  min-height: 40px;
+  font-size: 0.84rem;
+}
+
+.letter-scroll-body {
+  max-height: min(68vh, 660px);
+  overflow-y: auto;
+  padding-right: clamp(0.35rem, 1.5vw, 0.9rem);
+}
+
+.letter-salutation {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 1.35rem;
+}
+
+.letter-paragraph {
+  margin: 0 0 1.2rem;
+  font-size: clamp(0.96rem, 1.9vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--text-secondary);
+  opacity: 0;
+  animation: fadeSlideUp 0.55s ease forwards;
+}
+
+.letter-paragraph--highlight {
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    135deg,
+    rgba(117, 185, 167, 0.18) 0%,
+    rgba(214, 185, 140, 0.11) 100%
+  );
+  border-left: 3px solid var(--champagne);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(3, 12, 12, 0.3);
+}
+
+.letter-closing {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(165, 230, 211, 0.18);
+}
+
+.letter-closing-line {
+  margin: 0 0 0.55rem;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+.letter-signature {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.45rem);
+  color: var(--champagne);
+  text-shadow: 0 0 24px rgba(214, 185, 140, 0.38);
+  line-height: 1.25;
+}

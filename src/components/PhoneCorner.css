@@ -1,0 +1,197 @@
+.phone-section {
+  position: relative;
+}
+
+.phone-glow {
+  width: clamp(260px, 42vw, 500px);
+  height: clamp(260px, 42vw, 500px);
+  top: 30%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(165, 230, 211, 0.2) 0%, transparent 72%);
+}
+
+.phone-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.phone-notif {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  z-index: 3;
+  animation: gentleFloat 4.4s ease-in-out infinite;
+}
+
+.phone-notif--left {
+  top: 16%;
+  left: 4%;
+  color: var(--aqua);
+}
+
+.phone-notif--right {
+  bottom: 28%;
+  right: 4%;
+  color: var(--champagne);
+  animation-delay: 1.2s;
+}
+
+.phone-device {
+  position: relative;
+  width: min(258px, 78vw);
+  height: 465px;
+  padding: 14px;
+  border-radius: 38px;
+  background: linear-gradient(
+    145deg,
+    rgba(165, 230, 211, 0.16) 0%,
+    rgba(16, 42, 42, 0.45) 50%,
+    rgba(117, 185, 167, 0.18) 100%
+  );
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1.5px solid rgba(165, 230, 211, 0.34);
+  box-shadow:
+    0 26px 64px rgba(3, 12, 12, 0.74),
+    0 0 42px rgba(117, 185, 167, 0.24),
+    inset 0 1px 0 rgba(165, 230, 211, 0.38);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.phone-device:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(165, 230, 211, 0.6);
+  box-shadow:
+    0 32px 72px rgba(3, 12, 12, 0.8),
+    0 0 54px rgba(117, 185, 167, 0.38);
+}
+
+.phone-device:active {
+  transform: scale(0.98);
+}
+
+.phone-device.is-tapped {
+  border-color: rgba(214, 185, 140, 0.64);
+  box-shadow:
+    0 32px 72px rgba(3, 12, 12, 0.8),
+    0 0 56px rgba(214, 185, 140, 0.34);
+}
+
+.phone-notch {
+  width: 78px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(7, 28, 27, 0.78);
+  border: 1px solid rgba(165, 230, 211, 0.16);
+  margin-bottom: 10px;
+}
+
+.phone-screen {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  border-radius: 26px;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 75, 69, 0.85) 0%,
+    rgba(16, 42, 42, 0.92) 55%,
+    rgba(7, 28, 27, 0.96) 100%
+  );
+  border: 1px solid rgba(165, 230, 211, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  text-align: center;
+}
+
+.phone-screen-glow {
+  position: absolute;
+  top: -25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(165, 230, 211, 0.32), transparent 70%);
+  pointer-events: none;
+}
+
+.phone-screen-time {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  margin-top: 0.4rem;
+}
+
+.phone-screen-date {
+  position: relative;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aqua);
+  margin-top: -1rem;
+}
+
+.phone-screen-card {
+  position: relative;
+  width: 100%;
+  padding: 1.1rem 0.9rem;
+  border-radius: 18px;
+  background: rgba(16, 42, 42, 0.52);
+  border: 1px solid rgba(165, 230, 211, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(165, 230, 211, 0.22);
+}
+
+.phone-screen-icon {
+  color: var(--champagne);
+  margin-bottom: 0.55rem;
+}
+
+.phone-screen-msg {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.phone-home-bar {
+  width: 86px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
+  margin-top: 10px;
+}
+
+@media (max-width: 680px) {
+  .phone-notif {
+    position: static;
+    animation: none;
+  }
+}

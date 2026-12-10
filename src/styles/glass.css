@@ -1,0 +1,208 @@
+/* Liquid Glassmorphism Primitives — Midnight Teal + Emerald + Champagne */
+
+.glass-panel {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(23, 75, 69, 0.36) 0%,
+    rgba(16, 42, 42, 0.48) 55%,
+    rgba(117, 185, 167, 0.1) 100%
+  );
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+  overflow: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    box-shadow 0.45s ease,
+    background 0.45s ease;
+}
+
+/* Subtle top specular reflection with champagne tint */
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    125deg,
+    rgba(165, 230, 211, 0.16) 0%,
+    rgba(214, 185, 140, 0.05) 32%,
+    transparent 62%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-card-interactive:hover,
+.glass-card-interactive:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-glass-hover);
+}
+
+.glass-inner-layer {
+  background: rgba(16, 42, 42, 0.46);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(165, 230, 211, 0.18);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 rgba(165, 230, 211, 0.18);
+}
+
+/* Liquid Glass Buttons */
+.glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2rem;
+  min-height: 48px;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  background: linear-gradient(
+    135deg,
+    rgba(117, 185, 167, 0.3) 0%,
+    rgba(214, 185, 140, 0.2) 52%,
+    rgba(23, 75, 69, 0.35) 100%
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(165, 230, 211, 0.34);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    0 10px 30px rgba(3, 12, 12, 0.5),
+    0 0 24px rgba(117, 185, 167, 0.24),
+    inset 0 1px 0 rgba(214, 185, 140, 0.38);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.glass-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(243, 237, 226, 0.28),
+    transparent
+  );
+  transform: rotate(22deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.glass-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(165, 230, 211, 0.65);
+  box-shadow:
+    0 14px 36px rgba(3, 12, 12, 0.62),
+    0 0 34px rgba(117, 185, 167, 0.42),
+    inset 0 1px 0 rgba(214, 185, 140, 0.48);
+}
+
+.glass-btn:hover::after {
+  left: 130%;
+}
+
+.glass-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.glass-btn:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+
+.glass-btn-secondary {
+  background: rgba(16, 42, 42, 0.52);
+  border: 1px solid rgba(165, 230, 211, 0.22);
+  box-shadow:
+    0 8px 24px rgba(3, 12, 12, 0.42),
+    inset 0 1px 0 rgba(165, 230, 211, 0.22);
+}
+
+/* Section Layout Helpers */
+.section-shell {
+  position: relative;
+  padding: var(--section-py) clamp(1rem, 4vw, 2.5rem);
+  z-index: 2;
+}
+
+.section-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aqua);
+  background: rgba(117, 185, 167, 0.12);
+  border: 1px solid rgba(165, 230, 211, 0.28);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.4vw, 3.05rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0 0 0.9rem;
+  text-shadow: 0 4px 24px rgba(117, 185, 167, 0.2);
+}
+
+.section-subtitle {
+  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Section-specific ambient lighting accents */
+.section-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.48;
+}

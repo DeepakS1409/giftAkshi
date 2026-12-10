@@ -1,0 +1,121 @@
+.welcome-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  z-index: 3;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.welcome-screen--exiting {
+  opacity: 0;
+  transform: translateY(-28px) scale(0.97);
+  pointer-events: none;
+}
+
+.welcome-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.welcome-glow--top {
+  width: clamp(240px, 40vw, 460px);
+  height: clamp(240px, 40vw, 460px);
+  top: 10%;
+  left: 15%;
+  background: rgba(117, 185, 167, 0.24);
+}
+
+.welcome-glow--bottom {
+  width: clamp(220px, 34vw, 400px);
+  height: clamp(220px, 34vw, 400px);
+  bottom: 10%;
+  right: 15%;
+  background: rgba(214, 185, 140, 0.16);
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 620px;
+  padding: clamp(2.2rem, 5vw, 3.6rem) clamp(1.4rem, 4.5vw, 3rem);
+  text-align: center;
+  animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  background: rgba(214, 185, 140, 0.12);
+  border: 1px solid rgba(214, 185, 140, 0.28);
+  border-radius: var(--radius-pill);
+}
+
+.welcome-badge-icon {
+  color: var(--champagne);
+  animation: heartBeatSoft 2.4s ease-in-out infinite;
+}
+
+.welcome-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 6vw, 3.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 1.15rem;
+  color: var(--text-primary);
+  text-shadow: 0 6px 32px rgba(117, 185, 167, 0.3);
+}
+
+.welcome-lead {
+  font-size: clamp(1.02rem, 2.2vw, 1.22rem);
+  font-weight: 500;
+  color: var(--aqua);
+  margin: 0 0 1rem;
+}
+
+.welcome-quote {
+  font-size: clamp(0.95rem, 1.9vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 470px;
+  margin: 0 auto 2.2rem;
+}
+
+.welcome-action {
+  margin-bottom: 1.85rem;
+}
+
+.welcome-btn {
+  padding: 1rem 2.25rem;
+  font-size: 1.02rem;
+  animation: gentlePulseGlow 3.2s ease-in-out infinite;
+}
+
+.welcome-btn--glow {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 48px rgba(165, 230, 211, 0.62),
+    0 0 80px rgba(214, 185, 140, 0.35),
+    inset 0 1px 0 rgba(243, 237, 226, 0.55);
+}
+
+.welcome-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 0.02em;
+}

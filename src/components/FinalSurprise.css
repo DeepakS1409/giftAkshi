@@ -1,0 +1,142 @@
+.finale-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.finale-glow--center {
+  width: clamp(320px, 55vw, 680px);
+  height: clamp(320px, 55vw, 680px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(117, 185, 167, 0.26) 0%,
+    rgba(214, 185, 140, 0.16) 45%,
+    transparent 74%
+  );
+}
+
+.finale-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5.5vw, 4rem) clamp(1.35rem, 4.5vw, 3.25rem);
+  text-align: center;
+  background: linear-gradient(
+    155deg,
+    rgba(23, 75, 69, 0.4) 0%,
+    rgba(7, 28, 27, 0.78) 55%,
+    rgba(117, 185, 167, 0.12) 100%
+  );
+  border-color: rgba(165, 230, 211, 0.34);
+  box-shadow:
+    0 30px 80px rgba(3, 12, 12, 0.8),
+    0 0 65px rgba(117, 185, 167, 0.24),
+    inset 0 1px 0 rgba(214, 185, 140, 0.3);
+}
+
+.finale-heart-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.finale-heart-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 185, 140, 0.42);
+  box-shadow: 0 0 36px rgba(214, 185, 140, 0.35);
+  animation: gentlePulseGlow 3.2s ease-in-out infinite;
+}
+
+.finale-heart-core {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--champagne);
+  background: linear-gradient(135deg, rgba(117, 185, 167, 0.3), rgba(214, 185, 140, 0.24));
+  border: 1px solid rgba(214, 185, 140, 0.42);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: heartBeatSoft 2.6s ease-in-out infinite;
+}
+
+.finale-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.finale-line {
+  margin: 0;
+  font-size: clamp(0.98rem, 2.1vw, 1.12rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.finale-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.finale-divider {
+  width: 96px;
+  height: 1px;
+  margin: 0 auto 2rem;
+  background: linear-gradient(90deg, transparent, rgba(214, 185, 140, 0.65), transparent);
+}
+
+.finale-thankyou {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4.8vw, 2.9rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.85rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 32px rgba(117, 185, 167, 0.4);
+}
+
+.finale-subtitle {
+  margin: 0 auto 2rem;
+  max-width: 520px;
+  font-size: clamp(0.96rem, 2vw, 1.08rem);
+  color: var(--aqua);
+  line-height: 1.7;
+}
+
+.finale-signature-block {
+  margin-bottom: 2.25rem;
+}
+
+.finale-signature {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  color: var(--champagne);
+  text-shadow: 0 0 26px rgba(214, 185, 140, 0.42);
+}
+
+.finale-always {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.finale-restart-btn {
+  padding: 0.95rem 2.1rem;
+}

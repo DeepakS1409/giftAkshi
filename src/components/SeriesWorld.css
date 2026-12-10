@@ -1,0 +1,210 @@
+.series-section {
+  position: relative;
+}
+
+.series-glow {
+  width: clamp(300px, 50vw, 620px);
+  height: clamp(300px, 50vw, 620px);
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(117, 185, 167, 0.22) 0%, rgba(214, 185, 140, 0.1) 50%, transparent 74%);
+}
+
+.series-cinema-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem;
+  margin-bottom: 1.75rem;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 42, 42, 0.74) 0%,
+    rgba(23, 75, 69, 0.36) 100%
+  );
+  border-color: rgba(165, 230, 211, 0.3);
+}
+
+.series-cinema-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.series-play-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, rgba(117, 185, 167, 0.45), rgba(214, 185, 140, 0.3));
+  border: 1px solid rgba(165, 230, 211, 0.42);
+  box-shadow: 0 0 24px rgba(117, 185, 167, 0.45);
+  animation: gentlePulseGlow 3s ease-in-out infinite;
+}
+
+.series-cinema-label {
+  margin: 0 0 0.2rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.series-cinema-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.series-popcorn-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--champagne);
+  background: rgba(214, 185, 140, 0.14);
+  border: 1px solid rgba(214, 185, 140, 0.3);
+}
+
+.series-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.series-card {
+  padding: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.series-card.is-selected {
+  border-color: rgba(165, 230, 211, 0.65);
+  box-shadow:
+    0 24px 60px rgba(3, 12, 12, 0.75),
+    0 0 34px rgba(117, 185, 167, 0.36),
+    inset 0 1px 0 rgba(165, 230, 211, 0.36);
+}
+
+.series-card-poster {
+  position: relative;
+  height: 148px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    rgba(23, 75, 69, 0.85) 0%,
+    rgba(117, 185, 167, 0.18) 100%
+  );
+  overflow: hidden;
+}
+
+.series-card-play {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: rgba(165, 230, 211, 0.14);
+  border: 1px solid rgba(165, 230, 211, 0.34);
+  box-shadow: 0 0 24px rgba(117, 185, 167, 0.34);
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.series-card:hover .series-card-play,
+.series-card.is-selected .series-card-play {
+  transform: scale(1.1);
+  background: rgba(117, 185, 167, 0.36);
+}
+
+.series-card-tag {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--aqua);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 28, 27, 0.72);
+  border: 1px solid rgba(165, 230, 211, 0.28);
+}
+
+.series-card-body {
+  padding: 0 0.25rem 0.25rem;
+}
+
+.series-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  color: var(--text-primary);
+}
+
+.series-card-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.series-reveal-banner {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  border-color: rgba(214, 185, 140, 0.44);
+  box-shadow:
+    0 20px 50px rgba(3, 12, 12, 0.62),
+    0 0 36px rgba(117, 185, 167, 0.24);
+  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.series-reveal-icon {
+  color: var(--champagne);
+  flex-shrink: 0;
+}
+
+.series-reveal-text {
+  margin: 0;
+  font-size: clamp(0.96rem, 2vw, 1.08rem);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+@media (max-width: 960px) {
+  .series-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .series-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .series-reveal-banner {
+    flex-direction: column;
+  }
+}
