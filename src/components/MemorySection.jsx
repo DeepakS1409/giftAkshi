@@ -4,8 +4,17 @@ import { useInView } from '../hooks/useInView';
 import './MemorySection.css';
 
 export default function MemorySection() {
+  const [imgSrc, setImgSrc] = useState('/memory/akshi-friendship.jpeg');
   const [imgError, setImgError] = useState(false);
   const [sectionRef, isVisible] = useInView();
+
+  const handleImgError = () => {
+    if (imgSrc === '/memory/akshi-friendship.jpeg') {
+      setImgSrc('/memory/akshi-friendship.jpg');
+    } else {
+      setImgError(true);
+    }
+  };
 
   return (
     <section
@@ -38,11 +47,11 @@ export default function MemorySection() {
           <div className="memory-media-box glass-inner-layer">
             {!imgError ? (
               <img
-                src="/memory/akshi-friendship.jpg"
+                src={imgSrc}
                 alt="A cherished friendship memory"
                 className="memory-photo"
                 loading="lazy"
-                onError={() => setImgError(true)}
+                onError={handleImgError}
               />
             ) : (
               <div className="memory-placeholder" role="img" aria-label="Friendship memory glass frame">
